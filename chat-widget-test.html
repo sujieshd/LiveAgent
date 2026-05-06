@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Widget Test</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: linear-gradient(135deg, #f7f2e8 0%, #dbe8f3 100%);
+            --panel: rgba(255, 255, 255, 0.88);
+            --text: #1f2933;
+            --muted: #52606d;
+            --accent: #0f766e;
+            --border: rgba(15, 23, 42, 0.12);
+            --shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Georgia, "Times New Roman", serif;
+            color: var(--text);
+            background: var(--bg);
+        }
+
+        main {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 32px 20px;
+        }
+
+        .panel {
+            width: min(720px, 100%);
+            padding: 32px;
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            background: var(--panel);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(12px);
+        }
+
+        h1 {
+            margin: 0 0 12px;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 0.95;
+            letter-spacing: -0.04em;
+        }
+
+        p {
+            margin: 0 0 16px;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: var(--muted);
+        }
+
+        .card {
+            margin-top: 24px;
+            padding: 18px 20px;
+            border-left: 4px solid var(--accent);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.72);
+        }
+
+        code {
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 0.95em;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <section class="panel">
+            <h1>Chat Widget Test Page</h1>
+            <p>
+                This page loads the Microsoft Omnichannel live chat widget using the exact script from your snippet.
+                If the configuration is valid, the chat launcher should appear after the bootstrap script finishes loading.
+            </p>
+            <div class="card">
+                <p><strong>What to verify</strong></p>
+                <p>Check that the launcher appears, opens correctly, and connects to the configured org and app.</p>
+                <p>If nothing shows up, open DevTools and inspect network or console errors from <code>LiveChatBootstrapper.js</code>.</p>
+            </div>
+        </section>
+    </main>
+
+    <script id="Microsoft_Omnichannel_LCWidget"
+        src="https://oc-cdn-ocprod.azureedge.net/livechatwidget/scripts/LiveChatBootstrapper.js"
+        onerror="(function(el){el.parentNode.removeChild(el);var s=document.createElement('script');s.src='https://ocprodocprodnamgs.blob.core.windows.net/livechatwidget/scripts/LiveChatBootstrapper.js';s.setAttribute('id', 'Microsoft_Omnichannel_LCWidget');s.setAttribute('data-app-id', '3454d81f-2e5c-4f6a-ae04-83f4ca17c494');s.setAttribute('data-lcw-version', 'prod');s.setAttribute('data-org-id', '895b8dd9-6c44-f111-b31f-000d3a5ca832');s.setAttribute('data-org-url', 'https://m-895b8dd9-6c44-f111-b31f-000d3a5ca832.us.omnichannelengagementhub.com');document.body.appendChild(s);})(this);"
+        data-app-id="3454d81f-2e5c-4f6a-ae04-83f4ca17c494"
+        data-lcw-version="prod"
+        data-org-id="895b8dd9-6c44-f111-b31f-000d3a5ca832"
+        data-org-url="https://m-895b8dd9-6c44-f111-b31f-000d3a5ca832.us.omnichannelengagementhub.com"
+        async>
+    </script>
+</body>
+</html>
